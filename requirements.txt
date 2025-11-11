@@ -1,0 +1,22 @@
+# Web framework
+Flask>=3.0.0
+
+# Auth (JWT)
+flask-jwt-extended>=4.6.0
+
+# Validation (Pydantic v2 API used: model_validate)
+pydantic>=2.7.0
+
+# Postgres driver
+psycopg2-binary>=2.9.9
+
+# Env loading (optional but handy for local dev)
+python-dotenv>=1.0.1
+
+# Production WSGI server
+gunicorn>=21.2.0
+
+# Sometimes required by libraries on older Pythons
+typing-extensions>=4.12.2
+
+python-dotenv
