@@ -11,13 +11,14 @@ items_bp = Blueprint("items", __name__, url_prefix="/items")
 @items_bp.get("")
 # @jwt_required()
 def list_items():
-    rows = execute_query("SELECT id, name, qty, created_at FROM items ORDER BY id DESC")
+    rows = execute_query("SELECT id, collection_id, embedding, 'document', cmetadata FROM langchain_pg_embedding ORDER BY id DESC")
     return jsonify(rows)
+
 
 @items_bp.get("/<int:item_id>")
 # @jwt_required()
 def get_item(item_id: int):
-    rows = execute_query("SELECT id, name, qty, created_at FROM items WHERE id = %s", (item_id,))
+    rows = execute_query("SELECT id, collection_id, embedding, 'document', cmetadata FROM langchain_pg_embedding FROM items WHERE id = %s", (item_id,))
     if not rows:
         return jsonify({"error": "not found"}), 404
     return jsonify(rows[0])
@@ -32,10 +33,10 @@ def create_item():
 
     # RETURNING for id
     new_id = execute_scalar(
-        "INSERT INTO items(name, qty) VALUES (%s, %s) RETURNING id",
-        (dto.name, dto.qty)
+        "INSERT INTO langchain_pg_embedding(id, collection_id, embedding, 'document', cmetadata) VALUES (%s, %s) RETURNING id",
+        (dto.id, dto.collection_id, dto.embedding, dto.document, dto.cmetadata)
     )
-    row = execute_query("SELECT id, name, qty, created_at FROM items WHERE id = %s", (new_id,))
+    row = execute_query("SELECT id, collection_id, embedding, 'document', cmetadata FROM langchain_pg_embedding FROM items WHERE id = %s", (new_id,))
     return jsonify(row[0]), 201
 
 @items_bp.patch("/<int:item_id>")
